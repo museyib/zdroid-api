@@ -1,0 +1,14 @@
+# Copy to src/main/resources/application-local.yml (git-ignored), fill in, and run with
+#   SPRING_PROFILES_ACTIVE=local
+# Use a dedicated least-privilege SQL login for the API, never sa.
+
+spring:
+  datasource:
+    url: jdbc:sqlserver://<host>\<instance>;databaseName=BMSB1;encrypt=true;trustServerCertificate=true
+    username: <api-login>
+    password: <password>
+
+zdroid:
+  jwt:
+    # 32+ random characters, e.g. from: openssl rand -base64 48
+    secret: <long-random-secret>

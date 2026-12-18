@@ -1,0 +1,104 @@
+# Secrets and hosts come from environment variables; nothing sensitive is committed.
+# For local runs, copy application-local.example.yml to application-local.yml (git-ignored)
+# and start with SPRING_PROFILES_ACTIVE=local.
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: zdroid-api
+  datasource:
+    # Default points at the ERP *test* database. Production overrides ZDROID_DB_URL.
+    url: ${ZDROID_DB_URL:jdbc:sqlserver://localhost:1433;databaseName=BMSB1_T;encrypt=true;trustServerCertificate=true}
+    username: ${ZDROID_DB_USER}
+    password: ${ZDROID_DB_PASSWORD}
+    hikari:
+      pool-name: zdroid-erp
+      maximum-pool-size: ${ZDROID_DB_POOL_SIZE:20}
+      connection-timeout: 10000   # ms; Hikari does not accept duration strings here
+  sql:
+    init:
+      mode: never   # the ERP schema is not ours to initialise
+  flyway:
+    # Manages only the ZDROID schema (see db/migration). Off by default so that starting the API
+    # never changes an ERP database by surprise; enable once a DBA has approved the schema.
+    enabled: ${ZDROID_FLYWAY_ENABLED:false}
+    schemas: ZDROID
+    default-schema: ZDROID
+    create-schemas: true
+    baseline-on-migrate: true
+  mvc:
+    problemdetails:
+      enabled: true
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${ZDROID_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework   # runs behind a TLS-terminating reverse proxy
+  compression:
+    enabled: true                       # catalog/customer downloads are large JSON
+    mime-types: application/json,application/problem+json
+    min-response-size: 2KB
+
+zdroid:
+  jwt:
+    secret: ${ZDROID_JWT_SECRET}
+    issuer: zdroid-api
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+  app:
+    # APP_NAME in VERSION_INFO / SP_CREATE_USER_LOGON_DATA. The legacy app uses "ZDroid";
+    # the new app gets its own name so its releases and logons are tracked separately.
+    name: ${ZDROID_APP_NAME:ZDroid2}
+    min-version: ${ZDROID_MIN_APP_VERSION:0}
+    # The APK of the release in VERSION_INFO, downloaded by the app to update itself. Leave unset for none.
+    apk-file: ${ZDROID_APK_FILE:}
+  master-data:
+    excluded-warehouses: ["07"]
+    max-exchange-rate-range: 366d
+    max-warehouses-per-query: 30
+  web-reports:
+    # Legacy menu 515 "Müqayisəli artım faizi", shown to order approvers. Set it empty to hide the entry.
+    comparative-growth: ${ZDROID_COMPARATIVE_REPORT_URL:https://report.zyklenservices.info:8030/reports/comparative/report}
+    # "Satış əmsal hesabatı" (GET /reports/sales-ratio): the web report whose rows the API narrows to each user's
+    # sales units. Set it empty to hide the entry. The data is read again after sales-ratio-cache.
+    sales-ratio: ${ZDROID_SALES_RATIO_REPORT_URL:https://inci-satis-emsal-2026.igoc-8128.chatgpt.site/}
+    sales-ratio-cache: ${ZDROID_SALES_RATIO_CACHE:30m}
+  images:
+    # Folder with item photos named <itemCode>.jpg (legacy IIS ~/img). Leave unset for no photos.
+    directory: ${ZDROID_IMAGE_DIR:}
+  permissions:
+    # Users who may approve, edit and cancel sale orders awaiting approval. Default: the users the
+    # legacy service hard-coded for the "Təsdiqləmələr" menu. Comma-separated in the env var.
+    order-approvers: ${ZDROID_ORDER_APPROVERS:ADMIN,ADMIN-1,ADMIN-2,F008,M001,F003,F010}
+    # Users who may set customers' credit limits. Default: the legacy hard-coded list for menu 516.
+    credit-limit-editors: ${ZDROID_CREDIT_LIMIT_EDITORS:ADMIN,ADMIN-1,ADMIN-2,F008,M001,F003,F010,S027}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    enabled: ${ZDROID_SWAGGER_UI:true}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  structured:
+    format:
+      console: ecs
+springdoc:
+  swagger-ui:
+    enabled: false

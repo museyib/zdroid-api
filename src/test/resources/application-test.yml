@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://unused-in-tests:1433
+    username: test
+    password: test
+  flyway:
+    enabled: false   # the tests mock the database
+
+zdroid:
+  jwt:
+    secret: test-secret-test-secret-test-secret-0123456789
+    issuer: zdroid-api
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+  app:
+    name: ZDroid
+    min-version: 0
+  master-data:
+    excluded-warehouses: ["07"]
+    max-exchange-rate-range: 366d
+    max-warehouses-per-query: 3
