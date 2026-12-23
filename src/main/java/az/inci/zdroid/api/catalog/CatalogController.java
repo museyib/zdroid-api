@@ -92,15 +92,28 @@ public class CatalogController {
         return repo.findItemStock(validItemCode(code), validWarehouses(warehouses));
     }
 
-    @Operation(summary = "Item photo (JPEG)")
+    @Operation(summary = "The numbers of an item's photos in order; 0 is the main one, and numbers can be missing")
+    @GetMapping("/items/{code}/images")
+    public List<Integer> itemImages(@PathVariable String code) {
+        List<Integer> numbers = images.numbers(validItemCode(code));
+        if (numbers.isEmpty()) {
+            throw noPhoto();
+        }
+        return numbers;
+    }
+
+    @Operation(summary = "Item photo (JPEG): the main one, or the one with the given number")
     @GetMapping(value = "/items/{code}/image", produces = MediaType.IMAGE_JPEG_VALUE)
-    public ResponseEntity<Resource> itemImage(@PathVariable String code) {
-        Path file = images.find(validItemCode(code))
-                .orElseThrow(() -> ApiException.notFound("image_not_found", "This item has no photo."));
+    public ResponseEntity<Resource> itemImage(@PathVariable String code, @RequestParam(defaultValue = "0") int number) {
+        Path file = images.find(validItemCode(code), number).orElseThrow(CatalogController::noPhoto);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePrivate())
                 .contentType(MediaType.IMAGE_JPEG)
                 .body(new FileSystemResource(file));
+    }
+
+    private static ApiException noPhoto() {
+        return ApiException.notFound("image_not_found", "This item has no photo.");
     }
 
     private List<String> validWarehouses(List<String> warehouses) {

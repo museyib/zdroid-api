@@ -79,7 +79,7 @@ class SalesRatioReportTest {
     }
 
     static ZdroidProperties props(String url) {
-        return new ZdroidProperties(null, null, null, null, null, new ZdroidProperties.WebReports(null, url, null));
+        return new ZdroidProperties(null, null, null, null, null, new ZdroidProperties.WebReports(null, url, null), null);
     }
 
     private static CurrentUser as(String id) {

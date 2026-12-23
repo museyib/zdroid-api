@@ -1,0 +1,233 @@
+Qrup	Sinif
+Adapter	Dəftərxana
+Ajandalar	Dəftərxana
+Alınma mal	Dəftərxana
+Ali məktəb dərslikləri	Dəftərxana
+Aparatlar	Dəftərxana
+Atlas və xəritələr	Dəftərxana
+Azərbaycan və dünya klassikləri	Dəftərxana
+Batareyalar	Dəftərxana
+Bayraqlar	Dəftərxana
+Bədii ədəbiyyat	Dəftərxana
+Bəzək	Porselen
+Bəzək əşyaları	Porselen
+Bijuteriya	Porselen
+Bitkilər	Porselen
+Bloknotlar	Dəftərxana
+Boşqablar	Porselen
+Boya.quaş melkilər	Dəftərxana
+Boyama-rəngləmə-kart	Dəftərxana
+Bristollar	Dəftərxana
+Coffe	Dəftərxana
+Çap işləri	Dəftərxana
+Çay	Dəftərxana
+Çayniklər	Porselen
+Çəngəllər	Porselen
+Çərçivələr	Dəftərxana
+Dedektiv	Porselen
+Desertlər	Porselen
+Dəftər üzləri	Dəftərxana
+Dəftərlər	Dəftərxana
+Dəlgeclər	Dəftərxana
+Digər bədii ədəbiyyatlar	Dəftərxana
+Digər kitablar	Dəftərxana
+Digər oyuncaqlar	Porselen
+Dinamik	Porselen
+Dini kitablar	Dəftərxana
+Dispenserlər	Porselen
+Ehtiyat hissələri	Porselen
+Ekran qoruyucusu	Porselen
+Elmi-fantastika	Dəftərxana
+Ensklopediya-təlim	Dəftərxana
+Ədviyyatlar	Dəftərxana
+Ədviyyatlar və yağlar	Dəftərxana
+Ətçəkənlər	Porselen
+Fenlər	Porselen
+Fəlsəfi-siyasi	Dəftərxana
+Fırçalar	Dəftərxana
+Fincanlar	Porselen
+Fləşkart,HDD,RAM	Dəftərxana
+Flomasterlər	Dəftərxana
+Geyim	Porselen
+Hədiyyəliklər	Porselen
+Hüquq	Dəftərxana
+Xam mal	Dəftərxana
+Xarici dil kitabları	Dəftərxana
+Xətkeşlər	Dəftərxana
+Xırda bijuteriya	Porselen
+Xırdavatlar	Porselen
+Xidmətlər	Dəftərxana
+İbtidai sinif vəsaitləri	Dəftərxana
+İçkilər(Bar menu)	Porselen
+İdman ləvazimatları	Porselen
+İncəsənət	Dəftərxana
+İncəsənət-hobbi	Dəftərxana
+İstilik və bişirmə peçləri	Porselen
+Kabel	Dəftərxana
+Kağızlar	Dəftərxana
+Kalkulyatorlar	Dəftərxana
+Kamera	Dəftərxana
+Karandaşyonanlar	Dəftərxana
+Kartonlar	Dəftərxana
+Katric.Cd.Fləşkartlar	Dəftərxana
+Keys	Dəftərxana
+Kəsilmiş kağızlar	Dəftərxana
+Kiçik lövhələr	Dəftərxana
+Kitab aksesuarları	Dəftərxana
+Kitab üçün altlıqlar	Dəftərxana
+Klaviatura	Dəftərxana
+Klionkalar	Porselen
+Klok və Sumkalar	Dəftərxana
+Kobura	Dəftərxana
+Kofe	Dəftərxana
+Kolyaskalar,Kruqlar,uşaq stolları,Beşiklər	Porselen
+Kondisionerlər	Porselen
+Konnektor	Porselen
+Konstruktorlar və Pozullar	Dəftərxana
+Konvertor	Dəftərxana
+Kopyalı format kağızlar	Dəftərxana
+Kuboklar və medallar	Dəftərxana
+Kuklalar	Porselen
+Kulinariya	Dəftərxana
+Kuloklar	Porselen
+Qaimələr	Dəftərxana
+Qaşıqlar	Porselen
+Qayçılar	Dəftərxana
+Qazan və tavalar	Porselen
+Qazlı sular	Porselen
+Qeyd kağızları	Dəftərxana
+Qeyri-Bədii ədəbiyyat	Dəftərxana
+Qələm ofis	Dəftərxana
+Qələmlər	Dəftərxana
+Qənnadı	Porselen
+Qida bloku	Dəftərxana
+Qida məhsulları	Porselen
+Qlobuslar	Dəftərxana
+Qovluqlar	Dəftərxana
+Qulaqlıq	Dəftərxana
+Quru meyvələr	Porselen
+Lupalar	Dəftərxana
+Markerlər	Dəftərxana
+Market kağızları	Dəftərxana
+Masaüstüdəstlər	Dəftərxana
+Maşınlar	Porselen
+Metal və Plastik materiallar	Porselen
+Meyvələr	Porselen
+Məişət elektrikli çayniklər	Porselen
+Məişət əşyaları	Porselen
+Məişət texnikası	Porselen
+Məktəb ləvazimatları	Dəftərxana
+Məktəbəqədər təhsil	Dəftərxana
+Məktəbli çantaları	Dəftərxana
+Məktəbli ləvazimatları	Dəftərxana
+Mətbəə ləvazimatları	Dəftərxana
+Mətbəx Bıçaqları	Porselen
+Mouse	Dəftərxana
+Möhür mexanizmləri	Dəftərxana
+Müasir Azərbaycan ədəbiyyatı	Dəftərxana
+Müasir xarici nəşrlər	Dəftərxana
+Mürəkkəblər	Dəftərxana
+Nağıllar-hekayələr	Dəftərxana
+Notebooklar	Dəftərxana
+Ofis Bıçaqları	Dəftərxana
+Ofis Çantaları	Dəftərxana
+Ofis ləvazimatları	Dəftərxana
+Ofset kağızlar	Dəftərxana
+Oyuncaqlar	Porselen
+Öyrədici Rəngləmələr	Dəftərxana
+Özünüinkişaf	Dəftərxana
+Paltaryuyanlar	Porselen
+Parfumeriya	Porselen
+Partmonelər	Dəftərxana
+Penallar	Dəftərxana
+Plastik və Metal materiallar	Porselen
+Plastilinlər	Dəftərxana
+Plotterlər	Dəftərxana
+Poeziya-Antalogiya	Dəftərxana
+Poliqrafiya	Dəftərxana
+Power banklar	Dəftərxana
+Pozanlar	Dəftərxana
+Printer və hissələri	Dəftərxana
+Printer və ofis texnikası	Dəftərxana
+Psixoloji-biznes-motivasiya	Dəftərxana
+Pul rezinləri	Dəftərxana
+Radiatorlar	Porselen
+Reklam qələmləri	Dəftərxana
+Rəngli Karandaşlar	Dəftərxana
+Rəngli və boya kağızları	Dəftərxana
+Rəsm və Rəsmxətt albomları	Dəftərxana
+Rəssamlıq Avadanlıqları	Dəftərxana
+Rəssamlıq Ləvazimatları	Dəftərxana
+Rulon kağızlar	Dəftərxana
+Rus dilində kitablar	Dəftərxana
+Saatlar	Dəftərxana
+Sadə karandaşlar	Dəftərxana
+Salatlar	Porselen
+Samovarlar	Porselen
+Santexnika materialları	Porselen
+Seyflər	Dəftərxana
+Sim.skrepka.qısqac və knopkalar	Dəftərxana
+Skoçlar	Dəftərxana
+Skuter	Porselen
+Sobalar	Porselen
+Sokçəkənlər	Dəftərxana
+Soyuducular	Porselen
+Soyuq çaylar	Porselen
+Spirallar	Dəftərxana
+Spirallı dəftərlər	Dəftərxana
+Stəkanlar	Porselen
+Stikerlər	Dəftərxana
+Su bardağı	Dəftərxana
+Şəkil və xatirə dəftərləri	Dəftərxana
+Ştrixlər	Dəftərxana
+Tarixi	Dəftərxana
+Texniki alətlər	Porselen
+Texniki Avadanlıqlar	Porselen
+Texniki-komputer	Dəftərxana
+Telefonlar	Dəftərxana
+Termoslar	Porselen
+Təbaşirli kağızlar	Dəftərxana
+Təhsil və məktəb üçün əlavə vəsaitlər	Dəftərxana
+Təmizləyicilər	Porselen
+Təmizlik vasitələri	Porselen
+Tərəzilər	Porselen
+Təsərrüfat malları	Porselen
+Təsərüffat malları	Porselen
+Tikənlər	Dəftərxana
+Toplar	Porselen
+Toster və mikserlər	Porselen
+Tozsoranlar	Porselen
+Turşular	Porselen
+Un məmulatları	Porselen
+USB	Dəftərxana
+Uşaq Aləmi	Porselen
+Uşaq ədəbiyyatı	Dəftərxana
+Uşaq kitabları	Dəftərxana
+Ütülər	Porselen
+Velosipedlər	Porselen
+Ventilyatorlar	Porselen
+Wireless Router+ Switch	Dəftərxana
+Yaxa kartları	Dəftərxana
+Yapışdırıcılar	Dəftərxana
+Yapışqanlar	Dəftərxana
+Yazı lövhələri	Dəftərxana
+Yolkalar	Porselen
+Yuxarı sinif dərs vəsaitləri	Dəftərxana
+Zərflər	Dəftərxana
+(blank)	Dəftərxana
+Xidmət və reklam	Dəftərxana
+Təmir-tikinti	Dəftərxana
+Tibbi ləvazimatlar	Porselen
+Aqro texnika	Porselen
+Xidmət-mebel	Dəftərxana
+Televizor	Porselen
+Restoran	Porselen
+Kitab kağızı	Dəftərxana
+Xammal	Dəftərxana
+Qabyuyan	Porselen
+Blender	Porselen
+Yemək saxlama qabları	Porselen
+Ətirlər	Porselen
+Buxarlı Təmizləyicilər	Porselen
+Aspiratorlar	Porselen
+Kosmetika	Dəftərxana
