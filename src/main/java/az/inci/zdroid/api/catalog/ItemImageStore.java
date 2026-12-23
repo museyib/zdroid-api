@@ -4,9 +4,11 @@ import az.inci.zdroid.api.config.ZdroidProperties;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -16,7 +18,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Item photos stored as {@code <itemCode>.jpg} in one folder, as the legacy service kept them in
- * IIS {@code ~/img}. Without a configured folder every item simply has no photo.
+ * IIS {@code ~/img}; an item's further photos are {@code <itemCode>_1.jpg}, {@code <itemCode>_2.jpg} and so on. Without a configured folder every item simply has no photo.
  */
 @Component
 public class ItemImageStore {
@@ -55,12 +57,37 @@ public class ItemImageStore {
         return itemCode != null && codesWithImage.contains(itemCode.toLowerCase(Locale.ROOT));
     }
 
-    /** The photo file for an item, if any. Codes are validated so a request can never leave the folder. */
-    public Optional<Path> find(String itemCode) {
+    /**
+     * The numbers of an item's photos in order, 0 being the main one ({@code <itemCode>.jpg}). Read from the folder
+     * because the numbers can have gaps and the main photo can be missing.
+     */
+    public List<Integer> numbers(String itemCode) {
+        if (directory == null || itemCode == null || !SAFE_CODE.matcher(itemCode).matches()) {
+            return List.of();
+        }
+        Pattern name = Pattern.compile(Pattern.quote(itemCode) + "(?:_([1-9][0-9]{0,3}))?" + Pattern.quote(EXTENSION),
+                Pattern.CASE_INSENSITIVE);
+        try (Stream<Path> files = Files.list(directory)) {
+            return files.map(p -> name.matcher(p.getFileName().toString()))
+                    .filter(Matcher::matches)
+                    .map(m -> m.group(1) == null ? 0 : Integer.parseInt(m.group(1)))
+                    .sorted()
+                    .toList();
+        } catch (IOException e) {
+            log.warn("Cannot list image directory {}", directory, e);
+            return List.of();
+        }
+    }
+
+    /**
+     * An item's photo file by its number (see {@link #numbers}), if there is one. Codes are validated so a request
+     * can never leave the folder.
+     */
+    public Optional<Path> find(String itemCode, int number) {
         if (directory == null || itemCode == null || !SAFE_CODE.matcher(itemCode).matches()) {
             return Optional.empty();
         }
-        Path file = directory.resolve(itemCode + EXTENSION).normalize();
+        Path file = directory.resolve(itemCode + (number > 0 ? "_" + number : "") + EXTENSION).normalize();
         return file.startsWith(directory) && Files.isRegularFile(file) ? Optional.of(file) : Optional.empty();
     }
 }

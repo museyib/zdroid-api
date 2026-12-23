@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Size;
 import java.time.Duration;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.validation.annotation.Validated;
 
 /**
@@ -21,7 +23,8 @@ public record ZdroidProperties(
         @Valid @NotNull MasterData masterData,
         @Valid Images images,
         @Valid Permissions permissions,
-        WebReports webReports) {
+        WebReports webReports,
+        SalesLevels salesLevels) {
 
     public ZdroidProperties {
         if (images == null) {
@@ -29,6 +32,9 @@ public record ZdroidProperties(
         }
         if (webReports == null) {
             webReports = new WebReports(null, null, null);
+        }
+        if (salesLevels == null) {
+            salesLevels = new SalesLevels(null, null, null);
         }
         if (permissions == null) {
             permissions = new Permissions(List.of(), List.of());
@@ -80,6 +86,21 @@ public record ZdroidProperties(
 
         public String salesRatioOrNull() {
             return salesRatio == null || salesRatio.isBlank() ? null : salesRatio.trim();
+        }
+    }
+
+    public record SalesLevels(
+            /* The limits, as the sales ratio report's settings page exports them. Default: the copy in the jar. */
+            Resource ratios,
+            /* Item group to class (Dəftərxana or Porselen), tab-separated. Default: the copy in the jar. */
+            Resource itemClasses,
+            /* The price list holding the cost the ratio is taken to. Default M03, "Maya dəyəri (0)". */
+            String costPriceCode) {
+
+        public SalesLevels {
+            ratios = ratios == null ? new ClassPathResource("sales-levels/sales-ratios.json") : ratios;
+            itemClasses = itemClasses == null ? new ClassPathResource("sales-levels/item-classes.txt") : itemClasses;
+            costPriceCode = costPriceCode == null || costPriceCode.isBlank() ? "M03" : costPriceCode.trim();
         }
     }
 

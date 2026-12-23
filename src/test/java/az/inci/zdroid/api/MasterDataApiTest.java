@@ -194,6 +194,15 @@ class MasterDataApiTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Type", "image/jpeg"));
 
+        mvc.perform(authed(get("/api/v1/items/INV1/images")))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[0]"));
+        mvc.perform(authed(get("/api/v1/items/INV1/image?number=7")))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("image_not_found"));
+        mvc.perform(authed(get("/api/v1/items/INV2/images")))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("image_not_found"));
         mvc.perform(authed(get("/api/v1/items/INV2/image")))
                 .andExpect(status().isNotFound());
 

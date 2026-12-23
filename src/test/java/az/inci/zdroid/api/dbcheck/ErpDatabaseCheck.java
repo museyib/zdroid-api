@@ -90,6 +90,7 @@ class ErpDatabaseCheck {
     @Autowired CatalogRepository catalog;
     @Autowired CustomerRepository customers;
     @Autowired PricingRepository pricing;
+    @Autowired az.inci.zdroid.api.levels.SalesLevelRepository salesLevels;
     @Autowired StockCountRepository counts;
     @Autowired PaymentRepository payments;
     @Autowired WarehouseTransferRepository whsTransfers;
@@ -195,6 +196,7 @@ class ErpDatabaseCheck {
         String customer = orNone(sample("SELECT TOP 1 BP_CODE FROM BP_PRICE ORDER BY BP_CODE"));
         read("pricing.customerPriceCode", () -> pricing.customerPriceCode(customer));
         read("pricing.findPrices", () -> pricing.findPrices(List.of(item, NONE), "P01"));
+        read("salesLevels.findItems", () -> salesLevels.findItems(List.of(item, NONE), "M03"));
         read("customers.findCustomers",() -> customers.findCustomers(s.company(), s.salesUnitList()));
         read("customers.findOpenInvoices", () -> customers.findOpenInvoices(s.salesUnitList()));
 

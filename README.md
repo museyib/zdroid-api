@@ -26,6 +26,17 @@ It runs **alongside** the legacy `service/zdroid.aspx`. Both talk to the same BM
 
 ## Endpoints
 
+### Sales levels while writing a document
+
+`POST /sales-levels` `{itemCodes}` (up to 500) answers, per item and in the same order, `{itemCode, unitCost, low, high, atLow}`: what the app needs to tell which level the sales ratio report ("Satış əmsal hesabatı") would give the item at any price. The app asks once per item and calculates the rest itself. It changes nothing. Users without sales units get 403 `no_sales_units`.
+
+- **Ratio** = discounted price (plus 18% for `V18`, which the ERP adds on top) ÷ the item's `M03` price ("Maya dəyəri (0)"). Not `M01`, which M% uses: the published November 2026 rows give whole quantities with `M03` and not with `M01`.
+- **Class.** Dəftərxana and Porselen are not in the ERP. `sales-levels/item-classes.txt` assigns them to the item groups by name (`INV_GROUP.INV_GROUP_DESC`). Items of the producers Alınma, Alınma (Təchizat) and Alınma (Yeməkxana) have their own limit instead, and so do groups missing from the file (not in use; decided 2026-12-22).
+- **Limits:** `sales-levels/sales-ratios.json`, in the format the report's settings page exports. The limits themselves are Çeşid (`ASSORTMENT`); below is Qeyri Çeşid (`NON_ASSORTMENT`), above is Brend (`BRAND`). `atLow` is the level exactly at `low`. Alınma has one limit (`high` is null): Çeşid from it up, never Brend. Exactly at it is `purchase.equal`, set to `assortment` for now (2026-12-22); the report's own default leaves it open.
+- **No level** (`low` null): Qardaşlar items, which the report leaves out, and unknown items. `atLow` null: not decided. An item without a cost (`unitCost` null or 0) is `NON_ASSORTMENT`, as in the report.
+- **Offline use** was considered and put off: see "Option: sales levels offline" in the app's README.
+- **Changing them without a build:** `ZDROID_SALES_RATIOS_FILE` and `ZDROID_ITEM_CLASSES_FILE` (such as `file:C:/zdroid/sales-ratios.json`), then restart. A file that cannot be used stops the API from starting. `ZDROID_SALES_LEVEL_COST` changes the cost price list.
+
 ### Milestone 10: remaining writes
 
 With this milestone, every legacy action the app calls has a new endpoint, except `cancelIro` (never ported, by decision).
@@ -301,7 +312,8 @@ The other stock reads used by the transfer screens already exist from milestone 
 | `GET /api/v1/barcodes` | `getBarcodes` | Every barcode, mapped to its item. |
 | `GET /api/v1/stock?warehouse=..&warehouse=..` | `getWhsInvListQuantity` | Free stock in up to 30 warehouses. The legacy client's warehouse list is the terminal parameter shown at display order 13 in `/me`. |
 | `GET /api/v1/items/{code}/stock?warehouse=..` | `getWhsListQuantity` | Free stock of one item in each of the given warehouses. |
-| `GET /api/v1/items/{code}/image` | IIS `~/img/{code}.jpg` | Item photo, read from `ZDROID_IMAGE_DIR`. Requires a login, unlike the old public folder. |
+| `GET /api/v1/items/{code}/images` | (new) | The numbers of the item's photos, such as `[0,1,3]`: 0 is `<itemCode>.jpg`, n is `<itemCode>_n.jpg`. Numbers can have gaps and 0 can be missing. 404 `image_not_found` without any. |
+| `GET /api/v1/items/{code}/image?number=n` | IIS `~/img/{code}.jpg` | Item photo, read from `ZDROID_IMAGE_DIR`; without `number` the main one. Requires a login, unlike the old public folder. |
 | `GET /api/v1/customers` | `customer` | One row per customer **and sales unit** the customer is assigned to under the user's units, with `salesUnitCode` / `salesUnitName`, balance, price code, credit limit and tax code. Legacy returned the same rows without the unit (a customer in 47 units appeared 47 times, indistinguishably). Figures as in legacy: the credit limit is that unit's; the balance is per unit only when the user has exactly that one unit, otherwise company-wide. |
 | `GET /api/v1/open-invoices` | `getOpenInvoices` | Unpaid invoices of the user's sales units. |
 
@@ -361,7 +373,7 @@ You can also configure the app with environment variables only:
 | `ZDROID_ORDER_APPROVERS` | Comma-separated user ids who may approve sale orders. Default: `ADMIN,ADMIN-1,F008,M001,F003,F010` (the legacy list). |
 | `ZDROID_COMPARATIVE_REPORT_URL` | The "Müqayisəli artım faizi" web report shown to order approvers. Defaults to legacy's `https://report.zyklenservices.info:8030/reports/comparative/report`; set it empty to hide the entry. |
 | `ZDROID_APK_FILE` | The new app's release APK for in-app updates. Replace it together with the `VERSION_INFO` row (version code). Leave unset for no updates. |
-| `ZDROID_IMAGE_DIR` | Folder of item photos (`<itemCode>.jpg`), such as the legacy IIS `img` folder or a share. Leave unset for no photos. |
+| `ZDROID_IMAGE_DIR` | Folder of item photos (`<itemCode>.jpg`, further ones `<itemCode>_1.jpg`, `_2` and so on), such as the legacy IIS `img` folder or a share. Leave unset for no photos. In `.env` write Windows paths with forward slashes (`D:/FTP/Inventory Images`, no quotes): the file is read as Java properties, where a single `\` is dropped. |
 
 ## The ZDROID schema
 

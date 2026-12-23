@@ -67,6 +67,13 @@ zdroid:
     # sales units. Set it empty to hide the entry. The data is read again after sales-ratio-cache.
     sales-ratio: ${ZDROID_SALES_RATIO_REPORT_URL:https://inci-satis-emsal-2026.igoc-8128.chatgpt.site/}
     sales-ratio-cache: ${ZDROID_SALES_RATIO_CACHE:30m}
+  sales-levels:
+    # Brend / Çeşid / Qeyri Çeşid limits, for the level shown while a document is written (POST /sales-levels). To change the limits or the
+    # groups' classes without a new build, point these at files (file:C:/zdroid/sales-ratios.json) and restart.
+    ratios: ${ZDROID_SALES_RATIOS_FILE:classpath:sales-levels/sales-ratios.json}
+    item-classes: ${ZDROID_ITEM_CLASSES_FILE:classpath:sales-levels/item-classes.txt}
+    # "Maya dəyəri (0)", the cost the sales ratio report uses. Not M01, which M% uses.
+    cost-price-code: ${ZDROID_SALES_LEVEL_COST:M03}
   images:
     # Folder with item photos named <itemCode>.jpg (legacy IIS ~/img). Leave unset for no photos.
     directory: ${ZDROID_IMAGE_DIR:}
